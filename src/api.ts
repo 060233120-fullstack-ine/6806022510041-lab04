@@ -11,5 +11,14 @@
 //   - returnRequest(id)             POST   /api/items/:id/return
 //   - removeRequest(id)             DELETE /api/items/:id
 //   ทำสำเร็จแล้ว server ตอบ 204 ไม่มีเนื้อหา (ยกเว้นเพิ่ม) จึงไม่ต้อง res.json()
+import type { Equipment } from "./types";
 
-export {};
+async function getItems(): Promise<Equipment[]> {
+    const res = await fetch("/api/items");
+    if (!res.ok) throw new Error(`โหลดไม่สําม่ สําเร็จ (${res.status})`);
+
+    return await res.json();
+}
+
+export {getItems};
+
