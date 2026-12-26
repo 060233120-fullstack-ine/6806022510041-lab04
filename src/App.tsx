@@ -17,46 +17,46 @@ import { useEffect , useState } from "react";
 import type { Equipment } from "./types";
 import { getItems } from "./api";
 import { EquipmentList } from "./components/EquipmentList";
+import { useQuery } from "@tanstack/react-query";
+import { listAvailable } from "./domain/borrowRules";
 
 export default function App() {
 
-const [items, setItems] = useState<Equipment[]>([]);
-const [loading, setLoading] = useState<boolean>(true);
-const [error, setError] = useState<string>("");
+// const [items, setItems] = useState<Equipment[]>([]);
+// const [loading, setLoading] = useState<boolean>(true);
+// const [error, setError] = useState<string>("");
 
-const availableCount = items.filter(
-  (item) => item.status === "available"
-).length;
+const {data : items,isPending,isError,error} = useQuery({queryKey:['items'],queryFn:getItems})
 
-useEffect(() => {
-  let ignore = false;
-  async function load() {
-    try {
-      const data = await getItems();
-      if (!ignore) setItems(data);
-    } catch (err) {
-      if (!ignore && err instanceof Error) setError(err.message);
-    } finally {
-      if (!ignore) setLoading(false);
-    }
-  }
-  load();
-  // console.log(items)
-  return () => { ignore = true; };
-}, []);
+// useEffect(() => {
+//   let ignore = false;
+//   async function load() {
+//     try {
+//       const data = await getItems();
+//       if (!ignore) setItems(data);
+//     } catch (err) {
+//       if (!ignore && err instanceof Error) setError(err.message);
+//     } finally {
+//       if (!ignore) setLoading(false);
+//     }
+//   }
+//   load();
+//   // console.log(items)
+//   return () => { ignore = true; };
+// }, []);
 
   return (
     <main>
       <h1>ระบบยืม-คืนอุปกรณ์</h1>
+      {isPending && <p>กำลังโหลด...</p>}
+      {isError && <p role="alert">{error.message}</p>}
 
       <p>
-        มีอุปกรณ์ {items.length} รายการ · ว่าง {availableCount}
+        มีอุปกรณ์ {items && items.length} รายการ · ว่าง {items && listAvailable(items).length}
       </p>
       
-      {loading && <p>กำลังโหลด...</p>}
-      {error && <p role="alert">{error}</p>}
       {/* {JSON.stringify(items)} */}
-      <EquipmentList items={items}/>
+      {items && <EquipmentList items={items}/>}
       
     </main>
   );
