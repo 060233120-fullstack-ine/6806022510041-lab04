@@ -15,10 +15,69 @@ import type { Equipment } from "./types";
 
 async function getItems(): Promise<Equipment[]> {
     const res = await fetch("/api/items");
-    if (!res.ok) throw new Error(`โหลดไม่สําม่ สําเร็จ (${res.status})`);
-
+    if (!res.ok) throw new Error(`โหลดไม่สําเร็จ (${res.status})`);
     return await res.json();
 }
 
-export {getItems};
+const addRequest = async (name: string) => {
+  const res = await fetch("/api/items", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({ name })
+  });
+
+  if (!res.ok) {
+    const body = await res.json();
+    throw new Error(body.message);
+  }
+
+  return await res.json();
+};
+
+const borrowRequest = async (id: number, userId: string) => {
+  const res = await fetch(`/api/items/${id}/borrow`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({ userId })
+  });
+
+  if (!res.ok) {
+    const body = await res.json();
+    throw new Error(body.message);
+  }
+};
+
+const returnRequest = async (id: number) => {
+  const res = await fetch(`/api/items/${id}/return`, {
+    method: "POST"
+  });
+
+  if (!res.ok) {
+    const body = await res.json();
+    throw new Error(body.message);
+  }
+};
+
+const removeRequest = async (id: number) => {
+  const res = await fetch(`/api/items/${id}`, {
+    method: "DELETE"
+  });
+
+  if (!res.ok) {
+    const body = await res.json();
+    throw new Error(body.message);
+  }
+};
+
+export {
+  getItems,
+  addRequest,
+  borrowRequest,
+  returnRequest,
+  removeRequest
+};
 
