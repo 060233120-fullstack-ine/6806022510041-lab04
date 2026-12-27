@@ -50,6 +50,7 @@ export function EquipmentRow({ item }: RowProps) {
 
       {free ? (
         <button
+          className="action-button"
           type="button"
           onClick={() => borrow.mutate(item.id)}
           disabled={borrow.isPending}
@@ -58,6 +59,7 @@ export function EquipmentRow({ item }: RowProps) {
         </button>
       ) : (
         <button
+          className="action-button"
           type="button"
           onClick={() => giveBack.mutate(item.id)}
           disabled={giveBack.isPending}
@@ -67,6 +69,7 @@ export function EquipmentRow({ item }: RowProps) {
       )}
 
       <button
+        className="action-button"
         type="button"
         onClick={() => remove.mutate(item.id)}
         disabled={remove.isPending}

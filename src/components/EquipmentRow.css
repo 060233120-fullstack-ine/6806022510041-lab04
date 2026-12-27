@@ -10,3 +10,9 @@
 .busy {
   background: #fdefe3;
 }
+
+.action-button {
+  border-radius: 5px;
+  border :1px solid #ccc;
+
+}
